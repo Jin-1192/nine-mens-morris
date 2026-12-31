@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ナインメンズモリス — Nine Men's Morris | Luxury Lounge Edition</title>
+  <!-- Google Fonts: M PLUS Rounded 1c & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brass-light: #f6e2a5;
+      --brass-mid: #c9a14a;
+      --brass-dark: #7a581d;
+      --emerald-deep: #041d17;
+      --emerald-mid: #0a3428;
+      --wood-light: #5c3a21;
+      --wood-mid: #3d2413;
+      --wood-dark: #211208;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      color: #f5efe0;
+      background-color: var(--emerald-deep);
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* ==================== 3層高級ラウンジ背景 ==================== */
+    /* 第1層: ダークエメラルド + 織り目ノイズ */
+    .lounge-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 50% 35%, #114b3a 0%, #072820 55%, #031510 100%);
+    }
+
+    /* 第2層: ウォームアンバー間接照明 + 周辺減光ビネット */
+    .lounge-lighting {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 10%, rgba(255, 198, 102, 0.16) 0%, rgba(201, 145, 52, 0.06) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 40% at 15% 85%, rgba(217, 155, 62, 0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 85% 85%, rgba(217, 155, 62, 0.07) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.68) 100%);
+    }
+
+    /* 第3層: 真鍮ダブルルームフレーム */
+    .brass-room-frame {
+      position: fixed;
+      inset: 8px;
+      z-index: -1;
+      pointer-events: none;
+      border: 1.5px solid rgba(201, 161, 74, 0.42);
+      border-radius: 16px;
+      box-shadow:
+        inset 0 0 0 4px rgba(4, 29, 23, 0.65),
+        inset 0 0 0 5px rgba(246, 226, 165, 0.22),
+        0 0 28px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 高級パネル・ボタン */
+    .lounge-panel {
+      background: linear-gradient(160deg, rgba(16, 48, 39, 0.88) 0%, rgba(8, 28, 22, 0.94) 100%);
+      border: 1px solid rgba(201, 161, 74, 0.45);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(246, 226, 165, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .brass-btn {
+      background: linear-gradient(180deg, #e5c676 0%, #b88a35 55%, #8a611e 100%);
+      color: #1f1404;
+      border: 1px solid #f7e4ad;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .brass-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .brass-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .brass-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .glass-btn {
+      background: rgba(12, 42, 33, 0.78);
+      border: 1px solid rgba(201, 161, 74, 0.38);
+      color: #f3e4b8;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .glass-btn:hover:not(:disabled) {
+      background: rgba(24, 68, 54, 0.9);
+      border-color: rgba(246, 226, 165, 0.75);
+    }
+    .glass-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .glass-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .seg-active {
+      background: linear-gradient(180deg, #e3c26e 0%, #b68832 100%);
+      color: #1d1203;
+      font-weight: 800;
+      border-color: #f8e6b4 !important;
+      box-shadow: 0 2px 10px rgba(201, 161, 74, 0.4);
+    }
+
+    /* ==================== 盤面フレーム ==================== */
+    .board-container {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(135deg, #f3dca0 0%, #b38531 28%, #6d4d18 52%, #d9b25f 78%, #7a581d 100%);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 238, 185, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      position: relative;
+    }
+
+    .board-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #2b180b;
+      box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.8), inset 0 0 0 1.5px rgba(217, 178, 95, 0.38);
+    }
+
+    /* ==================== SVG 盤面アニメーション ==================== */
+    @keyframes pulseRing {
+      0%, 100% { r: 22; opacity: 0.9; }
+      50% { r: 27; opacity: 0.45; }
+    }
+    @keyframes pulseRemovable {
+      0%, 100% { r: 29; opacity: 1; stroke-width: 3.5; }
+      50% { r: 34; opacity: 0.55; stroke-width: 2; }
+    }
+    @keyframes pulseMill {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.55; }
+    }
+    @keyframes pieceDrop {
+      0% { transform: scale(1.28); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-hint-ring {
+      animation: pulseRing 1.4s ease-in-out infinite;
+    }
+    .anim-removable {
+      animation: pulseRemovable 0.95s ease-in-out infinite;
+    }
+    .anim-mill-glow {
+      animation: pulseMill 1.3s ease-in-out infinite;
+    }
+    .node-hit {
+      cursor: pointer;
+    }
+    .node-hit:hover .hover-halo {
+      opacity: 0.35;
+    }
+
+    /* プレイヤーステータスカードの発光 */
+    .player-card-active {
+      border-color: rgba(246, 226, 165, 0.92) !important;
+      box-shadow:
+        0 0 0 1px rgba(246, 226, 165, 0.5),
+        0 0 22px rgba(229, 190, 102, 0.32),
+        0 10px 26px rgba(0, 0, 0, 0.5) !important;
+    }
+    .player-card-remove {
+      border-color: rgba(251, 113, 133, 0.92) !important;
+      box-shadow:
+        0 0 0 1px rgba(251, 113, 133, 0.45),
+        0 0 24px rgba(244, 63, 94, 0.35),
+        0 10px 26px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* 残り駒のミニ表示 */
+    .mini-stone-white {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #f1e6cf 55%, #b59d74 100%);
+      box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.65);
+      border: 0.5px solid #e7d6b4;
+    }
+    .mini-stone-black {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #646b75 0%, #24282e 45%, #07080a 100%);
+      box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.8);
+      border: 0.5px solid #525964;
+    }
+
+    /* トースト・モーダル */
+    .modal-backdrop {
+      background: rgba(2, 12, 9, 0.82);
+      backdrop-filter: blur(7px);
+    }
+
+    .title-gold {
+      background: linear-gradient(180deg, #fff5d1 0%, #e1ba62 50%, #a57724 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+
+    /* ==================== ホーム画面（ロイヤル筐体＆シルクウェーブ） ==================== */
+    .lobby-backdrop {
+      background: linear-gradient(-45deg, #06281f, #0c4435, #0a2d42, #07382c, #041d17);
+      background-size: 400% 400%;
+      animation: lobbyGradShift 18s ease infinite;
+    }
+    @keyframes lobbyGradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .torne-ribbon-a {
+      animation: ribbonFloatA 16s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .torne-ribbon-b {
+      animation: ribbonFloatB 22s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes ribbonFloatA {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-18px) scaleY(1.06); }
+    }
+    @keyframes ribbonFloatB {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(16px) scaleY(0.95); }
+    }
+    .wood-frame-lobby {
+      background: linear-gradient(135deg, #7c4f2b 0%, #4d2d16 32%, #2f1a0b 65%, #694020 100%);
+      border: 2px solid rgba(246, 226, 165, 0.58);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.78),
+        inset 0 2px 3px rgba(255, 232, 178, 0.35),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.6);
+    }
+    .felt-lobby-inner {
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 4px),
+        radial-gradient(circle at 50% 25%, #145a46 0%, #093529 58%, #041f18 100%);
+      border: 1.5px solid rgba(201, 161, 74, 0.45);
+      box-shadow: inset 0 8px 28px rgba(0, 0, 0, 0.68);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30">
+  <!-- 3層ラウンジ背景 -->
+  <div class="lounge-bg"></div>
+  <div class="lounge-lighting"></div>
+  <div class="brass-room-frame"></div>
+
+  <!-- 専用ホーム画面（初期表示） -->
+  <div id="home-screen" class="fixed inset-0 z-40 lobby-backdrop overflow-y-auto overflow-x-hidden flex items-center justify-center p-3 sm:p-6">
+    <!-- 2層のシルクウェーブSVG -->
+    <svg class="fixed inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ribbonGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(52, 211, 153, 0.0)" />
+          <stop offset="35%" stop-color="rgba(52, 211, 153, 0.22)" />
+          <stop offset="68%" stop-color="rgba(246, 226, 165, 0.24)" />
+          <stop offset="100%" stop-color="rgba(56, 189, 248, 0.0)" />
+        </linearGradient>
+        <linearGradient id="ribbonGradB" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(56, 189, 248, 0.0)" />
+          <stop offset="30%" stop-color="rgba(56, 189, 248, 0.18)" />
+          <stop offset="65%" stop-color="rgba(201, 161, 74, 0.2)" />
+          <stop offset="100%" stop-color="rgba(16, 185, 129, 0.0)" />
+        </linearGradient>
+      </defs>
+      <path class="torne-ribbon-a" d="M-80,520 C240,360 520,660 880,460 C1160,300 1320,440 1520,380 L1520,560 C1280,620 1120,480 860,610 C500,790 220,500 -80,640 Z" fill="url(#ribbonGradA)" />
+      <path class="torne-ribbon-b" d="M-80,290 C280,450 620,170 980,350 C1240,480 1360,310 1520,360 L1520,490 C1330,440 1200,590 950,470 C600,300 260,570 -80,420 Z" fill="url(#ribbonGradB)" />
+    </svg>
+
+    <!-- 木目フレーム＆深緑フェルトマットのロイヤル筐体カード -->
+    <div class="relative z-10 w-full max-w-xl wood-frame-lobby rounded-3xl p-2.5 sm:p-3.5 my-auto">
+      <div class="felt-lobby-inner rounded-2xl p-5 sm:p-7 flex flex-col items-center gap-5">
+        <!-- 象牙＆黒曜石の駒アイコン飾り＋タイトルロゴ -->
+        <div class="text-center">
+          <div class="flex items-center justify-center gap-3 mb-2">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full" style="background:radial-gradient(circle at 32% 28%, #ffffff 0%, #f1e4c9 55%, #a88f64 100%); box-shadow:0 4px 12px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.95); border:1.5px solid #e5c676;"></div>
+            <span class="font-cinzel text-[10px] sm:text-xs tracking-[0.28em] text-amber-200/85 uppercase px-3 py-1 rounded-full bg-black/35 border border-amber-300/35">
+              Classic Board Game
+            </span>
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full" style="background:radial-gradient(circle at 32% 28%, #6c7582 0%, #252930 48%, #07080a 100%); box-shadow:0 4px 12px rgba(0,0,0,0.85), inset 0 1px 2px rgba(255,255,255,0.3); border:1.5px solid #c9a14a;"></div>
+          </div>
+          <h1 class="font-cinzel text-3xl sm:text-4xl font-black tracking-wider title-gold leading-tight">
+            NINE MEN'S MORRIS
+          </h1>
+          <p class="text-sm sm:text-base font-extrabold text-amber-100/90 mt-0.5 tracking-widest">
+            ナインメンズモリス
+          </p>
+        </div>
+
+        <!-- 設定パネル（黒半透明＋ゴールド枠） -->
+        <div class="w-full bg-black/45 border border-amber-300/40 rounded-2xl p-4 sm:p-5 space-y-3.5 text-xs shadow-inner">
+          <!-- 対戦モード -->
+          <div>
+            <label class="block text-[11px] font-bold text-amber-200/85 mb-1.5">対戦モード</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-home-setting="mode" data-val="cpu" class="glass-btn py-2.5 rounded-xl font-bold seg-active">1人用 vs CPU</button>
+              <button type="button" data-home-setting="mode" data-val="pvp" class="glass-btn py-2.5 rounded-xl font-bold">2人交代対戦</button>
+            </div>
+          </div>
+
+          <!-- CPUの強さ（1人用選択時のみ有効） -->
+          <div id="home-diff-wrap" class="transition-opacity duration-200">
+            <label class="block text-[11px] font-bold text-amber-200/85 mb-1.5">CPUの強さ</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-home-setting="difficulty" data-val="easy" class="glass-btn py-2 rounded-xl font-bold">初級</button>
+              <button type="button" data-home-setting="difficulty" data-val="medium" class="glass-btn py-2 rounded-xl font-bold seg-active">中級</button>
+              <button type="button" data-home-setting="difficulty" data-val="hard" class="glass-btn py-2 rounded-xl font-bold">上級</button>
+            </div>
+          </div>
+
+          <!-- 先攻・後攻 -->
+          <div id="home-side-wrap" class="transition-opacity duration-200">
+            <label class="block text-[11px] font-bold text-amber-200/85 mb-1.5">先攻・後攻</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-home-setting="playerColor" data-val="W" class="glass-btn py-2 rounded-xl font-bold seg-active">白・先攻</button>
+              <button type="button" data-home-setting="playerColor" data-val="B" class="glass-btn py-2 rounded-xl font-bold">黒・後攻</button>
+            </div>
+          </div>
+
+          <!-- 飛行ルール & 効果音 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-amber-200/85 mb-1.5">飛行ルール（残り3駒で自由移動）</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-home-setting="flying" data-val="true" class="glass-btn py-2 rounded-xl font-bold seg-active">ON</button>
+                <button type="button" data-home-setting="flying" data-val="false" class="glass-btn py-2 rounded-xl font-bold">OFF</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-amber-200/85 mb-1.5">効果音</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-home-sound="on" class="glass-btn py-2 rounded-xl font-bold seg-active">ON</button>
+                <button type="button" data-home-sound="off" class="glass-btn py-2 rounded-xl font-bold">OFF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下部ボタンエリア -->
+        <div class="w-full flex flex-col sm:flex-row gap-2.5">
+          <button id="btn-home-start" type="button" class="brass-btn flex-1 py-3.5 rounded-2xl text-sm sm:text-base font-black tracking-wide">
+            ▶ 対局スタート！
+          </button>
+          <button id="btn-home-rules" type="button" class="glass-btn sm:w-44 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5">
+            <span>📖</span>
+            <span>ルール・遊び方</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- メインコンテナ（縦スクロール対応） -->
+  <div id="game-screen" class="hidden relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col items-center gap-4">
+
+    <!-- ヘッダー -->
+    <header class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 pb-2 border-b border-amber-300/25">
+      <div class="text-center sm:text-left">
+        <div class="font-cinzel text-[11px] sm:text-xs tracking-[0.28em] text-amber-200/80 uppercase">
+          Classic Strategy Lounge
+        </div>
+        <h1 class="font-cinzel text-2xl sm:text-3xl font-black tracking-wider title-gold leading-tight">
+          Nine Men's Morris
+        </h1>
+        <p class="text-xs text-amber-100/75 font-bold -mt-0.5">ナインメンズモリス</p>
+      </div>
+
+      <!-- ヘッダー右アクション -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="btn-home" type="button" class="glass-btn px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <span>🏠</span>
+          <span>ホームへ</span>
+        </button>
+        <button id="btn-sound" type="button" class="glass-btn px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5" title="効果音 ON/OFF">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">音ON</span>
+        </button>
+        <button id="btn-rules" type="button" class="glass-btn px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <span>📜</span>
+          <span>ルール</span>
+        </button>
+        <button id="btn-settings-toggle" type="button" class="glass-btn px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span>設定</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ステータス＆ターン案内バー -->
+    <section class="w-full lounge-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span id="phase-badge" class="px-2.5 py-1 rounded-full text-[11px] font-black tracking-wide bg-amber-400/20 text-amber-200 border border-amber-300/45">
+          配置フェーズ
+        </span>
+        <p id="status-message" class="text-xs sm:text-sm font-bold text-amber-50">
+          白（象牙）の番：空いている交点に駒を置いてください
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-undo" type="button" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold" disabled>
+          ↩ 待った
+        </button>
+        <button id="btn-reset" type="button" class="brass-btn px-3.5 py-1.5 rounded-xl text-xs font-black">
+          ↻ リセット
+        </button>
+      </div>
+    </section>
+
+    <!-- プレイヤーカード（2枚横並び） -->
+    <section class="w-full grid grid-cols-2 gap-2.5 sm:gap-4">
+      <!-- 白（象牙） -->
+      <div id="card-white" class="lounge-panel rounded-2xl p-3 sm:p-3.5 transition-all duration-300">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex-shrink-0" style="background:radial-gradient(circle at 32% 28%, #ffffff 0%, #f1e4c9 55%, #a88f64 100%); box-shadow:0 2px 6px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.9);"></div>
+            <div class="min-w-0">
+              <div id="name-white" class="text-xs sm:text-sm font-black text-amber-50 truncate">白（象牙）</div>
+              <div id="role-white" class="text-[10px] font-bold text-amber-200/75">あなた / 先攻</div>
+            </div>
+          </div>
+          <span id="turn-pill-white" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-300 text-stone-950 flex-shrink-0">
+            手番
+          </span>
+        </div>
+        <div class="mt-2.5 grid grid-cols-3 gap-1 text-center text-[10px] sm:text-xs bg-black/25 rounded-xl py-1.5 px-1 border border-amber-200/15">
+          <div>
+            <div class="text-amber-200/65 text-[9px] sm:text-[10px]">手持ち</div>
+            <div id="hand-white" class="font-black text-amber-100">9</div>
+          </div>
+          <div>
+            <div class="text-amber-200/65 text-[9px] sm:text-[10px]">盤上</div>
+            <div id="board-white" class="font-black text-amber-100">0</div>
+          </div>
+          <div>
+            <div class="text-amber-200/65 text-[9px] sm:text-[10px]">獲得</div>
+            <div id="cap-white" class="font-black text-emerald-300">0</div>
+          </div>
+        </div>
+        <div id="stones-white" class="mt-2 flex flex-wrap gap-1 min-h-[14px]"></div>
+      </div>
+
+      <!-- 黒（黒曜石） -->
+      <div id="card-black" class="lounge-panel rounded-2xl p-3 sm:p-3.5 transition-all duration-300">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex-shrink-0" style="background:radial-gradient(circle at 32% 28%, #6c7582 0%, #252930 48%, #07080a 100%); box-shadow:0 2px 6px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.28);"></div>
+            <div class="min-w-0">
+              <div id="name-black" class="text-xs sm:text-sm font-black text-amber-50 truncate">黒（黒曜石）</div>
+              <div id="role-black" class="text-[10px] font-bold text-amber-200/75">CPU / 後攻</div>
+            </div>
+          </div>
+          <span id="turn-pill-black" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-300 text-stone-950 flex-shrink-0">
+            手番
+          </span>
+        </div>
+        <div class="mt-2.5 grid grid-cols-3 gap-1 text-center text-[10px] sm:text-xs bg-black/25 rounded-xl py-1.5 px-1 border border-amber-200/15">
+          <div>
+            <div class="text-amber-200/65 text-[9px] sm:text-[10px]">手持ち</div>
+            <div id="hand-black" class="font-black text-amber-100">9</div>
+          </div>
+          <div>
+            <div class="text-amber-200/65 text-[9px] sm:text-[10px]">盤上</div>
+            <div id="board-black" class="font-black text-amber-100">0</div>
+          </div>
+          <div>
+            <div class="text-amber-200/65 text-[9px] sm:text-[10px]">獲得</div>
+            <div id="cap-black" class="font-black text-emerald-300">0</div>
+          </div>
+        </div>
+        <div id="stones-black" class="mt-2 flex flex-wrap gap-1 min-h-[14px]"></div>
+      </div>
+    </section>
+
+    <!-- 盤面エリア -->
+    <main class="w-full flex flex-col items-center justify-center">
+      <div class="board-container">
+        <div class="board-inner">
+          <svg id="morris-svg" viewBox="0 0 600 600" class="w-full h-full block select-none" aria-label="ナインメンズモリス盤面">
+            <defs>
+              <!-- 木目ベースグラデーション -->
+              <linearGradient id="woodBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#603b20" />
+                <stop offset="35%" stop-color="#472a15" />
+                <stop offset="70%" stop-color="#3a2110" />
+                <stop offset="100%" stop-color="#28160a" />
+              </linearGradient>
+              <!-- 木目ハイライト（中央の柔らかな艶） -->
+              <radialGradient id="woodSheen" cx="50%" cy="42%" r="60%">
+                <stop offset="0%" stop-color="rgba(255,214,150,0.13)" />
+                <stop offset="65%" stop-color="rgba(0,0,0,0)" />
+                <stop offset="100%" stop-color="rgba(0,0,0,0.42)" />
+              </radialGradient>
+              <!-- 真鍮ライン -->
+              <linearGradient id="brassLine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3dca0" />
+                <stop offset="50%" stop-color="#c9a14a" />
+                <stop offset="100%" stop-color="#8c6620" />
+              </linearGradient>
+              <!-- 象牙（白）駒 -->
+              <radialGradient id="ivoryGrad" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="32%" stop-color="#faf2df" />
+                <stop offset="72%" stop-color="#d8c399" />
+                <stop offset="100%" stop-color="#9e8253" />
+              </radialGradient>
+              <!-- 黒曜石（黒）駒 -->
+              <radialGradient id="obsidianGrad" cx="32%" cy="26%" r="74%">
+                <stop offset="0%" stop-color="#76808f" />
+                <stop offset="28%" stop-color="#31363f" />
+                <stop offset="65%" stop-color="#14171c" />
+                <stop offset="100%" stop-color="#050608" />
+              </radialGradient>
+              <!-- 駒ドロップシャドウ -->
+              <filter id="pieceShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.7" />
+              </filter>
+              <!-- 発光フィルター -->
+              <filter id="glowGold" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <!-- 木目ノイズ -->
+              <filter id="woodGrain">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.18" numOctaves="3" seed="7" result="noise" />
+                <feColorMatrix type="matrix" values="0.25 0 0 0 0.12  0.14 0 0 0 0.06  0.05 0 0 0 0.02  0 0 0 0.22 0" />
+              </filter>
+            </defs>
+
+            <!-- 背景（木目） -->
+            <rect x="0" y="0" width="600" height="600" fill="url(#woodBase)" />
+            <rect x="0" y="0" width="600" height="600" filter="url(#woodGrain)" opacity="0.75" />
+            <rect x="0" y="0" width="600" height="600" fill="url(#woodSheen)" />
+
+            <!-- 内側装飾フレーム -->
+            <rect x="20" y="20" width="560" height="560" rx="10" fill="none" stroke="rgba(229,190,102,0.28)" stroke-width="1.5" />
+
+            <!-- 中央のラウンジ装飾エンブレム -->
+            <g opacity="0.22" pointer-events="none">
+              <circle cx="300" cy="300" r="32" fill="none" stroke="#e5c676" stroke-width="1.5" />
+              <path d="M300 278 L314 300 L300 322 L286 300 Z" fill="none" stroke="#e5c676" stroke-width="1.2" />
+              <circle cx="300" cy="300" r="4" fill="#e5c676" />
+            </g>
+
+            <!-- レイヤー群（JSで描画） -->
+            <g id="layer-lines"></g>
+            <g id="layer-mills"></g>
+            <g id="layer-nodes"></g>
+            <g id="layer-pieces"></g>
+            <g id="layer-hints"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 下部の簡易操作ヒント -->
+      <p id="sub-hint" class="mt-2 text-[11px] sm:text-xs text-amber-100/70 text-center">
+        ※ 縦または横に3つ並ぶと「ミル」成立！相手の駒を1つ取り除けます。
+      </p>
+    </main>
+
+    <!-- 設定パネル（折りたたみ式） -->
+    <section id="settings-panel" class="w-full max-w-[520px] lounge-panel rounded-2xl p-4 hidden">
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-300/20">
+        <h2 class="text-sm font-black text-amber-200 flex items-center gap-1.5">
+          <span>⚙️</span> 対局設定
+        </h2>
+        <span class="text-[10px] text-amber-200/65">変更すると新規対局として反映されます</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <!-- 対戦モード -->
+        <div>
+          <label class="block text-[11px] font-bold text-amber-200/80 mb-1.5">対戦モード</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-setting="mode" data-val="cpu" class="glass-btn py-2 rounded-xl font-bold seg-active">1人用 (vs CPU)</button>
+            <button type="button" data-setting="mode" data-val="pvp" class="glass-btn py-2 rounded-xl font-bold">2人交代 (PvP)</button>
+          </div>
+        </div>
+
+        <!-- 手番（CPU戦のみ有効） -->
+        <div id="setting-side-wrap">
+          <label class="block text-[11px] font-bold text-amber-200/80 mb-1.5">あなたの手番</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-setting="playerColor" data-val="W" class="glass-btn py-2 rounded-xl font-bold seg-active">先攻（白）</button>
+            <button type="button" data-setting="playerColor" data-val="B" class="glass-btn py-2 rounded-xl font-bold">後攻（黒）</button>
+          </div>
+        </div>
+
+        <!-- CPU難易度 -->
+        <div id="setting-diff-wrap">
+          <label class="block text-[11px] font-bold text-amber-200/80 mb-1.5">CPUのつよさ</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-setting="difficulty" data-val="easy" class="glass-btn py-2 rounded-xl font-bold">初級</button>
+            <button type="button" data-setting="difficulty" data-val="medium" class="glass-btn py-2 rounded-xl font-bold seg-active">中級</button>
+            <button type="button" data-setting="difficulty" data-val="hard" class="glass-btn py-2 rounded-xl font-bold">上級</button>
+          </div>
+        </div>
+
+        <!-- 飛行ルール -->
+        <div>
+          <label class="block text-[11px] font-bold text-amber-200/80 mb-1.5">飛行フェーズ（残り3駒）</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-setting="flying" data-val="true" class="glass-btn py-2 rounded-xl font-bold seg-active">ON（標準）</button>
+            <button type="button" data-setting="flying" data-val="false" class="glass-btn py-2 rounded-xl font-bold">OFF（上級）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="btn-apply-settings" type="button" class="brass-btn px-5 py-2 rounded-xl text-xs font-black">
+          この設定で対局開始
+        </button>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="text-[10px] text-amber-200/45 font-cinzel tracking-widest py-2">
+      NINE MEN'S MORRIS • LOUNGE EDITION
+    </footer>
+  </div>
+
+  <!-- ルール説明モーダル -->
+  <div id="rules-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="lounge-panel rounded-3xl max-w-lg w-full max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b border-amber-300/25 pb-3 mb-4">
+        <div>
+          <h2 class="text-lg font-black text-amber-200">📜 ナインメンズモリスのルール</h2>
+          <p class="text-[11px] text-amber-100/65 font-cinzel">How to Play</p>
+        </div>
+        <button id="btn-close-rules" type="button" class="glass-btn w-9 h-9 rounded-full font-black text-lg">×</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm leading-relaxed text-amber-50/90">
+        <!-- 図解 -->
+        <div class="bg-black/30 rounded-2xl p-3 border border-amber-300/20 flex items-center gap-4">
+          <svg viewBox="0 0 120 120" class="w-24 h-24 flex-shrink-0">
+            <rect x="12" y="12" width="96" height="96" fill="none" stroke="#c9a14a" stroke-width="2" />
+            <rect x="30" y="30" width="60" height="60" fill="none" stroke="#c9a14a" stroke-width="2" />
+            <rect x="48" y="48" width="24" height="24" fill="none" stroke="#c9a14a" stroke-width="2" />
+            <line x1="60" y1="12" x2="60" y2="48" stroke="#c9a14a" stroke-width="2" />
+            <line x1="60" y1="72" x2="60" y2="108" stroke="#c9a14a" stroke-width="2" />
+            <line x1="12" y1="60" x2="48" y2="60" stroke="#c9a14a" stroke-width="2" />
+            <line x1="72" y1="60" x2="108" y2="60" stroke="#c9a14a" stroke-width="2" />
+            <!-- ミル強調 -->
+            <line x1="12" y1="12" x2="108" y2="12" stroke="#fde047" stroke-width="4" opacity="0.8" />
+            <circle cx="12" cy="12" r="7" fill="#faf2df" stroke="#8c6620" stroke-width="1" />
+            <circle cx="60" cy="12" r="7" fill="#faf2df" stroke="#8c6620" stroke-width="1" />
+            <circle cx="108" cy="12" r="7" fill="#faf2df" stroke="#8c6620" stroke-width="1" />
+            <!-- 相手駒 -->
+            <circle cx="30" cy="60" r="7" fill="#252930" stroke="#fb7185" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="font-black text-amber-200 mb-1">ミル（3つ並び）</div>
+            <p class="text-[11px] sm:text-xs text-amber-100/80">
+              縦または横に自分の駒を<strong class="text-amber-300">3つ一直線</strong>に並べると「ミル」が成立！<br>
+              相手の駒を<strong class="text-rose-300">1つ取り除く</strong>ことができます。
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-black text-amber-300 mb-1">1. 配置フェーズ（Placing）</h3>
+          <p class="text-xs text-amber-100/85">お互いに9個の駒を持ち、空いている交点に交互に1個ずつ配置します。</p>
+        </div>
+
+        <div>
+          <h3 class="font-black text-amber-300 mb-1">2. 移動フェーズ（Moving）</h3>
+          <p class="text-xs text-amber-100/85">すべての駒を置き終えたら、自分の駒を線でつながった<strong class="text-amber-200">隣の空いている交点</strong>へ1マスずつ動かします。</p>
+        </div>
+
+        <div>
+          <h3 class="font-black text-amber-300 mb-1">3. 飛行フェーズ（Flying）</h3>
+          <p class="text-xs text-amber-100/85">残りの駒が<strong class="text-amber-200">3個</strong>になると、どの空いている交点へもジャンプできます（設定でON/OFF切り替え可能）。</p>
+        </div>
+
+        <div>
+          <h3 class="font-black text-amber-300 mb-1">4. 駒の除去ルール</h3>
+          <p class="text-xs text-amber-100/85">ミル（3つ並び）を形成している相手の駒は原則として取り除けません。ただし、相手の盤上の駒が<strong class="text-rose-200">すべてミル形成中</strong>のときに限り取り除くことができます。</p>
+        </div>
+
+        <div>
+          <h3 class="font-black text-amber-300 mb-1">5. 勝利条件</h3>
+          <p class="text-xs text-amber-100/85">相手の駒を<strong class="text-emerald-300">2個以下</strong>にする、または移動フェーズで相手の<strong class="text-emerald-300">合法手（動かせる駒）をゼロ</strong>にすれば勝利です！</p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-center">
+        <button id="btn-rules-ok" type="button" class="brass-btn px-8 py-2.5 rounded-xl text-sm font-black">
+          とじる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 勝利・結果モーダル -->
+  <div id="result-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="lounge-panel rounded-3xl max-w-sm w-full p-6 text-center">
+      <div class="font-cinzel text-xs tracking-[0.26em] text-amber-300/85 mb-1">GAME OVER</div>
+      <div id="result-crown" class="text-4xl mb-2">👑</div>
+      <h2 id="result-title" class="text-2xl font-black title-gold mb-2">白の勝利！</h2>
+      <p id="result-reason" class="text-xs sm:text-sm text-amber-100/85 mb-5">相手の駒が2個以下になりました</p>
+      <div class="flex flex-col sm:flex-row gap-2 justify-center">
+        <button id="btn-play-again" type="button" class="brass-btn px-6 py-2.5 rounded-xl text-sm font-black">
+          ↻ もう一度遊ぶ
+        </button>
+        <button id="btn-result-home" type="button" class="glass-btn px-5 py-2.5 rounded-xl text-sm font-bold">
+          🏠 ホームへ
+        </button>
+        <button id="btn-result-close" type="button" class="glass-btn px-5 py-2.5 rounded-xl text-sm font-bold">
+          盤面を見る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+       * 1. 盤面トポロジー定義（24交点・隣接リスト・16本のミル）
+       * ===================================================================== */
+      const NODE_COORDS = [
+        // 外枠 (0..7)
+        { x: 60,  y: 60  }, // 0
+        { x: 300, y: 60  }, // 1
+        { x: 540, y: 60  }, // 2
+        { x: 540, y: 300 }, // 3
+        { x: 540, y: 540 }, // 4
+        { x: 300, y: 540 }, // 5
+        { x: 60,  y: 540 }, // 6
+        { x: 60,  y: 300 }, // 7
+        // 中枠 (8..15)
+        { x: 140, y: 140 }, // 8
+        { x: 300, y: 140 }, // 9
+        { x: 460, y: 140 }, // 10
+        { x: 460, y: 300 }, // 11
+        { x: 460, y: 460 }, // 12
+        { x: 300, y: 460 }, // 13
+        { x: 140, y: 460 }, // 14
+        { x: 140, y: 300 }, // 15
+        // 内枠 (16..23)
+        { x: 220, y: 220 }, // 16
+        { x: 300, y: 220 }, // 17
+        { x: 380, y: 220 }, // 18
+        { x: 380, y: 300 }, // 19
+        { x: 380, y: 380 }, // 20
+        { x: 300, y: 380 }, // 21
+        { x: 220, y: 380 }, // 22
+        { x: 220, y: 300 }, // 23
+      ];
+
+      // 隣接交点リスト
+      const ADJACENCY = [
+        [1, 7],        // 0
+        [0, 2, 9],     // 1
+        [1, 3],        // 2
+        [2, 4, 11],    // 3
+        [3, 5],        // 4
+        [4, 6, 13],    // 5
+        [5, 7],        // 6
+        [6, 0, 15],    // 7
+        [9, 15],       // 8
+        [8, 10, 1, 17],// 9
+        [9, 11],       // 10
+        [10, 12, 3, 19],// 11
+        [11, 13],      // 12
+        [12, 14, 5, 21],// 13
+        [13, 15],      // 14
+        [14, 8, 7, 23],// 15
+        [17, 23],      // 16
+        [16, 18, 9],   // 17
+        [17, 19],      // 18
+        [18, 20, 11],  // 19
+        [19, 21],      // 20
+        [20, 22, 13],  // 21
+        [21, 23],      // 22
+        [22, 16, 15],  // 23
+      ];
+
+      // 16本のミル（縦・横3つ並び）
+      const MILLS = [
+        // 外枠
+        [0, 1, 2], [2, 3, 4], [4, 5, 6], [6, 7, 0],
+        // 中枠
+        [8, 9, 10], [10, 11, 12], [12, 13, 14], [14, 15, 8],
+        // 内枠
+        [16, 17, 18], [18, 19, 20], [20, 21, 22], [22, 23, 16],
+        // 十字ライン
+        [1, 9, 17], [3, 11, 19], [5, 13, 21], [7, 15, 23],
+      ];
+
+      // 交点の基本戦略価値（AI用：十字の交点は接続数が多く高価値）
+      const NODE_WEIGHT = ADJACENCY.map((adj, i) => {
+        if (adj.length === 4) return 4;
+        if (adj.length === 3) return 3;
+        return 1.5;
+      });
+
+      /* =====================================================================
+       * 2. Web Audio API 上品なラウンジ効果音
+       * ===================================================================== */
+      const Sound = {
+        ctx: null,
+        muted: false,
+        ensure() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        playPlace() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          // 木製の盤面に象牙・黒曜石を置く「コトッ」
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+
+          // 軽いクリック倍音
+          const click = ctx.createOscillator();
+          const cGain = ctx.createGain();
+          click.type = 'sine';
+          click.frequency.setValueAtTime(880, now);
+          click.frequency.exponentialRampToValueAtTime(420, now + 0.025);
+          cGain.gain.setValueAtTime(0.11, now);
+          cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          click.connect(cGain);
+          cGain.connect(ctx.destination);
+          click.start(now);
+          click.stop(now + 0.035);
+        },
+        playMove() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
+          osc.frequency.exponentialRampToValueAtTime(120, now + 0.12);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        },
+        playMill() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99]; // C5 E5 G5
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+            gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.065 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.065);
+            osc.stop(now + idx * 0.065 + 0.48);
+          });
+        },
+        playCapture() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.16);
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(900, now);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        },
+        playWin() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.11;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.2, t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.78);
+          });
+        }
+      };
+
+      /* =====================================================================
+       * 3. ゲーム設定 & 状態
+       * ===================================================================== */
+      const config = {
+        mode: 'cpu',       // 'cpu' | 'pvp'
+        playerColor: 'W',  // 'W' | 'B' (CPU戦のみ)
+        difficulty: 'medium', // 'easy' | 'medium' | 'hard'
+        flying: true,
+      };
+
+      let state = null;
+      let history = [];
+      let cpuTimer = null;
+
+      function createInitialState() {
+        return {
+          board: Array(24).fill(null), // null | 'W' | 'B'
+          turn: 'W',
+          inHand: { W: 9, B: 9 },
+          onBoard: { W: 0, B: 0 },
+          captured: { W: 0, B: 0 },
+          phase: 'placing', // 'placing' | 'moving' | 'removing' | 'gameover'
+          selectedNode: null,
+          winner: null,
+          winReason: '',
+          lastMove: null, // { from, to }
+          activeMillLine: null, // 直近成立ミル
+        };
+      }
+
+      function cloneState(s) {
+        return {
+          board: s.board.slice(),
+          turn: s.turn,
+          inHand: { W: s.inHand.W, B: s.inHand.B },
+          onBoard: { W: s.onBoard.W, B: s.onBoard.B },
+          captured: { W: s.captured.W, B: s.captured.B },
+          phase: s.phase,
+          selectedNode: s.selectedNode,
+          winner: s.winner,
+          winReason: s.winReason,
+          lastMove: s.lastMove ? { ...s.lastMove } : null,
+          activeMillLine: s.activeMillLine ? s.activeMillLine.slice() : null,
+        };
+      }
+
+      function opponentOf(color) {
+        return color === 'W' ? 'B' : 'W';
+      }
+
+      function isCpuTurn(s = state) {
+        if (config.mode !== 'cpu') return false;
+        if (s.phase === 'gameover') return false;
+        return s.turn !== config.playerColor;
+      }
+
+      /* =====================================================================
+       * 4. ルール判定ヘルパー
+       * ===================================================================== */
+      function getPlayerPhase(s, color) {
+        if (s.inHand[color] > 0) return 'placing';
+        if (config.flying && s.onBoard[color] === 3) return 'flying';
+        return 'moving';
+      }
+
+      function getFormedMillsAt(board, node, color) {
+        return MILLS.filter(line => line.includes(node) && line.every(i => board[i] === color));
+      }
+
+      function isNodeInMill(board, node) {
+        const color = board[node];
+        if (!color) return false;
+        return MILLS.some(line => line.includes(node) && line.every(i => board[i] === color));
+      }
+
+      function getAllFormedMills(board) {
+        const res = [];
+        MILLS.forEach(line => {
+          const c = board[line[0]];
+          if (c && board[line[1]] === c && board[line[2]] === c) {
+            res.push({ line, color: c });
+          }
+        });
+        return res;
+      }
+
+      function getRemovableNodes(board, victimColor) {
+        const all = [];
+        const nonMill = [];
+        for (let i = 0; i < 24; i++) {
+          if (board[i] === victimColor) {
+            all.push(i);
+            if (!isNodeInMill(board, i)) nonMill.push(i);
+          }
+        }
+        return nonMill.length > 0 ? nonMill : all;
+      }
+
+      function getValidDestinations(s, fromNode) {
+        const color = s.board[fromNode];
+        if (!color) return [];
+        const pPhase = getPlayerPhase(s, color);
+        if (pPhase === 'flying') {
+          const empty = [];
+          for (let i = 0; i < 24; i++) {
+            if (s.board[i] === null) empty.push(i);
+          }
+          return empty;
+        }
+        return ADJACENCY[fromNode].filter(n => s.board[n] === null);
+      }
+
+      function hasAnyLegalMove(s, color) {
+        if (s.inHand[color] > 0) {
+          return s.board.some(cell => cell === null);
+        }
+        for (let i = 0; i < 24; i++) {
+          if (s.board[i] === color && getValidDestinations(s, i).length > 0) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function checkWinCondition(s) {
+        const opp = s.turn; // これから手番になる側
+        const oppPrev = opponentOf(opp);
+
+        // 配置フェーズが終わっているプレイヤーが駒2個以下なら敗北
+        if (s.inHand[opp] === 0 && s.onBoard[opp] <= 2) {
+          s.phase = 'gameover';
+          s.winner = oppPrev;
+          s.winReason = `${opp === 'W' ? '白' : '黒'}の駒が2個以下になりました`;
+          return true;
+        }
+        // 合法手がなくなったら敗北
+        if (!hasAnyLegalMove(s, opp)) {
+          s.phase = 'gameover';
+          s.winner = oppPrev;
+          s.winReason = `${opp === 'W' ? '白' : '黒'}に動かせる合法手がありません`;
+          return true;
+        }
+        return false;
+      }
+
+      /* =====================================================================
+       * 5. 盤面操作（配置・移動・除去）
+       * ===================================================================== */
+      function pushHistory() {
+        history.push(cloneState(state));
+        if (history.length > 60) history.shift();
+      }
+
+      function applyPlace(node) {
+        const s = state;
+        const c = s.turn;
+        s.board[node] = c;
+        s.inHand[c]--;
+        s.onBoard[c]++;
+        s.lastMove = { from: null, to: node };
+        s.selectedNode = null;
+
+        const mills = getFormedMillsAt(s.board, node, c);
+        if (mills.length > 0) {
+          s.activeMillLine = mills[0];
+          s.phase = 'removing';
+          Sound.playMill();
+        } else {
+          s.activeMillLine = null;
+          Sound.playPlace();
+          advanceTurn();
+        }
+      }
+
+      function applyMove(from, to) {
+        const s = state;
+        const c = s.turn;
+        s.board[from] = null;
+        s.board[to] = c;
+        s.lastMove = { from, to };
+        s.selectedNode = null;
+
+        const mills = getFormedMillsAt(s.board, to, c);
+        if (mills.length > 0) {
+          s.activeMillLine = mills[0];
+          s.phase = 'removing';
+          Sound.playMill();
+        } else {
+          s.activeMillLine = null;
+          Sound.playMove();
+          advanceTurn();
+        }
+      }
+
+      function applyRemove(node) {
+        const s = state;
+        const c = s.turn;
+        const opp = opponentOf(c);
+        s.board[node] = null;
+        s.onBoard[opp]--;
+        s.captured[c]++;
+        s.activeMillLine = null;
+        Sound.playCapture();
+        advanceTurn();
+      }
+
+      function advanceTurn() {
+        const s = state;
+        s.turn = opponentOf(s.turn);
+        s.selectedNode = null;
+
+        if (checkWinCondition(s)) {
+          Sound.playWin();
+          renderAll();
+          setTimeout(showResultModal, 550);
+          return;
+        }
+
+        s.phase = s.inHand[s.turn] > 0 ? 'placing' : 'moving';
+        renderAll();
+        scheduleCpuIfNeeded();
+      }
+
+      function handleNodeClick(node) {
+        if (state.phase === 'gameover') return;
+        if (isCpuTurn()) return;
+
+        const c = state.turn;
+        const opp = opponentOf(c);
+
+        if (state.phase === 'removing') {
+          const removable = getRemovableNodes(state.board, opp);
+          if (removable.includes(node)) {
+            pushHistory();
+            applyRemove(node);
+          }
+          return;
+        }
+
+        if (state.phase === 'placing') {
+          if (state.board[node] === null) {
+            pushHistory();
+            applyPlace(node);
+            if (state.phase === 'removing') {
+              renderAll();
+            }
+          }
+          return;
+        }
+
+        if (state.phase === 'moving') {
+          // 自分の駒を選択／切り替え
+          if (state.board[node] === c) {
+            state.selectedNode = (state.selectedNode === node) ? null : node;
+            Sound.playMove();
+            renderAll();
+            return;
+          }
+          // 移動先クリック
+          if (state.selectedNode !== null && state.board[node] === null) {
+            const dests = getValidDestinations(state, state.selectedNode);
+            if (dests.includes(node)) {
+              pushHistory();
+              applyMove(state.selectedNode, node);
+              if (state.phase === 'removing') {
+                renderAll();
+              }
+            }
+          }
+        }
+      }
+
+      /* =====================================================================
+       * 6. CPU AI（初級・中級・上級）
+       * ===================================================================== */
+      function scheduleCpuIfNeeded() {
+        clearTimeout(cpuTimer);
+        if (!isCpuTurn()) return;
+        const delay = state.phase === 'removing' ? 520 : 580;
+        cpuTimer = setTimeout(runCpuStep, delay);
+      }
+
+      function runCpuStep() {
+        if (!isCpuTurn()) return;
+        const c = state.turn;
+        const opp = opponentOf(c);
+
+        if (state.phase === 'removing') {
+          const target = chooseCpuRemoval(state, c, opp);
+          if (target !== null) {
+            applyRemove(target);
+          }
+          return;
+        }
+
+        if (state.phase === 'placing') {
+          const node = chooseCpuPlacement(state, c, opp);
+          if (node !== null) {
+            applyPlace(node);
+            if (state.phase === 'removing') {
+              renderAll();
+              scheduleCpuIfNeeded();
+            }
+          }
+          return;
+        }
+
+        if (state.phase === 'moving') {
+          const move = chooseCpuMove(state, c, opp);
+          if (move) {
+            applyMove(move.from, move.to);
+            if (state.phase === 'removing') {
+              renderAll();
+              scheduleCpuIfNeeded();
+            }
+          }
+        }
+      }
+
+      function countTwoInRow(board, color, node) {
+        let count = 0;
+        MILLS.forEach(line => {
+          if (!line.includes(node)) return;
+          const colors = line.map(i => board[i]);
+          if (colors.filter(x => x === color).length === 2 && colors.filter(x => x === null).length === 1) {
+            count++;
+          }
+        });
+        return count;
+      }
+
+      function chooseCpuPlacement(s, me, opp) {
+        const empties = [];
+        for (let i = 0; i < 24; i++) {
+          if (s.board[i] === null) empties.push(i);
+        }
+        if (empties.length === 0) return null;
+
+        if (config.difficulty === 'easy') {
+          return empties[Math.floor(Math.random() * empties.length)];
+        }
+
+        let bestScore = -Infinity;
+        let candidates = [];
+
+        empties.forEach(node => {
+          let score = NODE_WEIGHT[node] + Math.random() * (config.difficulty === 'hard' ? 0.25 : 0.9);
+          // 自分がミルを作れるか
+          s.board[node] = me;
+          const myMills = getFormedMillsAt(s.board, node, me).length;
+          if (myMills > 0) score += 100 * myMills;
+          // リーチ作成ボーナス
+          score += countTwoInRow(s.board, me, node) * (config.difficulty === 'hard' ? 14 : 9);
+          s.board[node] = null;
+
+          // 相手のミル阻止
+          s.board[node] = opp;
+          const oppMills = getFormedMillsAt(s.board, node, opp).length;
+          if (oppMills > 0) score += config.difficulty === 'hard' ? 88 : 65;
+          score += countTwoInRow(s.board, opp, node) * (config.difficulty === 'hard' ? 6 : 3);
+          s.board[node] = null;
+
+          if (score > bestScore) {
+            bestScore = score;
+            candidates = [node];
+          } else if (Math.abs(score - bestScore) < 0.01) {
+            candidates.push(node);
+          }
+        });
+
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      function chooseCpuMove(s, me, opp) {
+        const moves = [];
+        for (let i = 0; i < 24; i++) {
+          if (s.board[i] === me) {
+            getValidDestinations(s, i).forEach(to => moves.push({ from: i, to }));
+          }
+        }
+        if (moves.length === 0) return null;
+
+        if (config.difficulty === 'easy') {
+          return moves[Math.floor(Math.random() * moves.length)];
+        }
+
+        let bestScore = -Infinity;
+        let candidates = [];
+
+        moves.forEach(m => {
+          let score = Math.random() * (config.difficulty === 'hard' ? 0.3 : 1.0);
+          score += NODE_WEIGHT[m.to] - NODE_WEIGHT[m.from] * 0.4;
+
+          s.board[m.from] = null;
+          s.board[m.to] = me;
+
+          // ミル成立
+          const mills = getFormedMillsAt(s.board, m.to, me).length;
+          if (mills > 0) score += 120 * mills;
+
+          // 上級：相手のミル成立阻止・機動性
+          if (config.difficulty === 'hard') {
+            score += countTwoInRow(s.board, me, m.to) * 10;
+            // 移動先が相手のリーチを塞いでいるか
+            s.board[m.to] = opp;
+            if (getFormedMillsAt(s.board, m.to, opp).length > 0) score += 45;
+            s.board[m.to] = me;
+            // 相手の合法手数を減らせるか
+            let oppMoves = 0;
+            for (let j = 0; j < 24; j++) {
+              if (s.board[j] === opp) {
+                oppMoves += ADJACENCY[j].filter(n => s.board[n] === null).length;
+              }
+            }
+            score -= oppMoves * 0.7;
+          }
+
+          s.board[m.to] = null;
+          s.board[m.from] = me;
+
+          if (score > bestScore) {
+            bestScore = score;
+            candidates = [m];
+          } else if (Math.abs(score - bestScore) < 0.01) {
+            candidates.push(m);
+          }
+        });
+
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      function chooseCpuRemoval(s, me, opp) {
+        const removable = getRemovableNodes(s.board, opp);
+        if (removable.length === 0) return null;
+
+        if (config.difficulty === 'easy') {
+          return removable[Math.floor(Math.random() * removable.length)];
+        }
+
+        let bestScore = -Infinity;
+        let bestNode = removable[0];
+
+        removable.forEach(node => {
+          let score = NODE_WEIGHT[node] * 2 + Math.random() * 0.5;
+          // 相手のリーチ（2つ並び）に絡んでいる駒を優先的に除去
+          MILLS.forEach(line => {
+            if (!line.includes(node)) return;
+            const colors = line.map(i => s.board[i]);
+            if (colors.filter(x => x === opp).length === 2 && colors.filter(x => x === null).length === 1) {
+              score += 25;
+            }
+          });
+          if (score > bestScore) {
+            bestScore = score;
+            bestNode = node;
+          }
+        });
+
+        return bestNode;
+      }
+
+      /* =====================================================================
+       * 7. SVG盤面描画
+       * ===================================================================== */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, v);
+        }
+        return node;
+      }
+
+      function renderStaticBoard() {
+        const layerLines = document.getElementById('layer-lines');
+        const layerNodes = document.getElementById('layer-nodes');
+        layerLines.innerHTML = '';
+        layerNodes.innerHTML = '';
+
+        // 溝の影
+        const drawLine = (a, b) => {
+          const p1 = NODE_COORDS[a];
+          const p2 = NODE_COORDS[b];
+          layerLines.appendChild(el('line', {
+            x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+            stroke: '#160b04', 'stroke-width': 9, 'stroke-linecap': 'round'
+          }));
+          layerLines.appendChild(el('line', {
+            x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+            stroke: 'url(#brassLine)', 'stroke-width': 4, 'stroke-linecap': 'round'
+          }));
+        };
+
+        const edges = [
+          // 外枠
+          [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],
+          // 中枠
+          [8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,8],
+          // 内枠
+          [16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,16],
+          // 十字
+          [1,9],[9,17],[3,11],[11,19],[5,13],[13,21],[7,15],[15,23],
+        ];
+        edges.forEach(([a, b]) => drawLine(a, b));
+
+        // 交点ソケット
+        NODE_COORDS.forEach((p, i) => {
+          const g = el('g', { class: 'node-hit', 'data-node': i });
+          g.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: 10,
+            fill: '#1b0e06', stroke: '#c9a14a', 'stroke-width': 2
+          }));
+          g.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: 4,
+            fill: '#7a581d'
+          }));
+          // ホバー用
+          g.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: 24,
+            fill: '#f6e2a5', opacity: 0, class: 'hover-halo',
+            style: 'transition: opacity 0.15s ease;'
+          }));
+          // 当たり判定（大きめ）
+          g.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: 30, fill: 'transparent'
+          }));
+          g.addEventListener('click', () => handleNodeClick(i));
+          layerNodes.appendChild(g);
+        });
+      }
+
+      function renderDynamicBoard() {
+        const layerMills = document.getElementById('layer-mills');
+        const layerPieces = document.getElementById('layer-pieces');
+        const layerHints = document.getElementById('layer-hints');
+        layerMills.innerHTML = '';
+        layerPieces.innerHTML = '';
+        layerHints.innerHTML = '';
+
+        // 成立中のミルライン発光
+        const mills = getAllFormedMills(state.board);
+        mills.forEach(({ line, color }) => {
+          const p1 = NODE_COORDS[line[0]];
+          const p3 = NODE_COORDS[line[2]];
+          layerMills.appendChild(el('line', {
+            x1: p1.x, y1: p1.y, x2: p3.x, y2: p3.y,
+            stroke: color === 'W' ? '#fde047' : '#38bdf8',
+            'stroke-width': 10,
+            'stroke-linecap': 'round',
+            opacity: 0.75,
+            filter: 'url(#glowGold)',
+            class: 'anim-mill-glow'
+          }));
+        });
+
+        const removable = (state.phase === 'removing' && !isCpuTurn())
+          ? getRemovableNodes(state.board, opponentOf(state.turn))
+          : [];
+        const validDests = (state.phase === 'moving' && state.selectedNode !== null && !isCpuTurn())
+          ? getValidDestinations(state, state.selectedNode)
+          : [];
+
+        // 駒の描画
+        state.board.forEach((cell, i) => {
+          if (!cell) return;
+          const p = NODE_COORDS[i];
+          const g = el('g', {
+            class: 'node-hit',
+            filter: 'url(#pieceShadow)',
+          });
+          g.addEventListener('click', () => handleNodeClick(i));
+
+          // 駒本体
+          g.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: 21,
+            fill: cell === 'W' ? 'url(#ivoryGrad)' : 'url(#obsidianGrad)',
+            stroke: cell === 'W' ? '#c8b080' : '#4f5763',
+            'stroke-width': 1.8
+          }));
+
+          // 立体縁リング
+          g.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: 14,
+            fill: 'none',
+            stroke: cell === 'W' ? 'rgba(138,108,58,0.32)' : 'rgba(255,255,255,0.12)',
+            'stroke-width': 1.2
+          }));
+
+          // 直前に動いた駒マーカー
+          if (state.lastMove && state.lastMove.to === i) {
+            g.appendChild(el('circle', {
+              cx: p.x, cy: p.y, r: 4.5,
+              fill: cell === 'W' ? '#b88a35' : '#fde047'
+            }));
+          }
+
+          // 選択中の駒ハイライト
+          if (state.selectedNode === i) {
+            g.appendChild(el('circle', {
+              cx: p.x, cy: p.y, r: 26,
+              fill: 'none', stroke: '#fde047', 'stroke-width': 3.5,
+              filter: 'url(#glowGold)'
+            }));
+          }
+
+          // 除去可能な相手駒の赤ハイライト
+          if (removable.includes(i)) {
+            g.appendChild(el('circle', {
+              cx: p.x, cy: p.y, r: 29,
+              fill: 'none', stroke: '#fb7185', 'stroke-width': 3.5,
+              filter: 'url(#glowRed)', class: 'anim-removable'
+            }));
+          }
+
+          layerPieces.appendChild(g);
+        });
+
+        // 移動可能先のヒントリング
+        if (!isCpuTurn()) {
+          if (state.phase === 'placing') {
+            for (let i = 0; i < 24; i++) {
+              if (state.board[i] === null) {
+                const p = NODE_COORDS[i];
+                const ring = el('circle', {
+                  cx: p.x, cy: p.y, r: 13,
+                  fill: 'rgba(246, 226, 165, 0.08)',
+                  stroke: 'rgba(246, 226, 165, 0.45)',
+                  'stroke-width': 1.8,
+                  'pointer-events': 'none'
+                });
+                layerHints.appendChild(ring);
+              }
+            }
+          } else if (state.phase === 'moving' && validDests.length > 0) {
+            validDests.forEach(idx => {
+              const p = NODE_COORDS[idx];
+              const ring = el('circle', {
+                cx: p.x, cy: p.y, r: 22,
+                fill: 'rgba(253, 224, 71, 0.16)',
+                stroke: '#fde047',
+                'stroke-width': 3,
+                class: 'anim-hint-ring',
+                'pointer-events': 'none'
+              });
+              layerHints.appendChild(ring);
+            });
+          }
+        }
+      }
+
+      /* =====================================================================
+       * 8. UI更新
+       * ===================================================================== */
+      function renderUI() {
+        const s = state;
+        const turnName = s.turn === 'W' ? '白（象牙）' : '黒（黒曜石）';
+        const pPhase = getPlayerPhase(s, s.turn);
+
+        // フェーズバッジ & メッセージ
+        const badge = document.getElementById('phase-badge');
+        const msg = document.getElementById('status-message');
+
+        if (s.phase === 'gameover') {
+          badge.textContent = '決着';
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-400/25 text-emerald-200 border border-emerald-300/50';
+          msg.textContent = `${s.winner === 'W' ? '白（象牙）' : '黒（黒曜石）'}の勝利！ — ${s.winReason}`;
+        } else if (s.phase === 'removing') {
+          badge.textContent = 'ミル成立！';
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-rose-500/30 text-rose-200 border border-rose-400/60';
+          msg.textContent = isCpuTurn()
+            ? `CPUが${turnName}として除去する駒を選んでいます…`
+            : `${turnName}：赤く光る相手の駒を1つ取り除いてください`;
+        } else if (s.phase === 'placing') {
+          badge.textContent = '配置フェーズ';
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-400/20 text-amber-200 border border-amber-300/45';
+          msg.textContent = isCpuTurn()
+            ? `CPU（${turnName}）が考えています…`
+            : `${turnName}の番：空いている交点に駒を置いてください`;
+        } else {
+          badge.textContent = pPhase === 'flying' ? '飛行フェーズ' : '移動フェーズ';
+          badge.className = pPhase === 'flying'
+            ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-sky-400/25 text-sky-200 border border-sky-300/50'
+            : 'px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-400/20 text-amber-200 border border-amber-300/45';
+          msg.textContent = isCpuTurn()
+            ? `CPU（${turnName}）が移動しています…`
+            : (s.selectedNode === null
+                ? `${turnName}の番：動かす駒を選んでください`
+                : `${turnName}の番：黄色く光る移動先を選んでください`);
+        }
+
+        // プレイヤー役割表示
+        const roleW = document.getElementById('role-white');
+        const roleB = document.getElementById('role-black');
+        if (config.mode === 'cpu') {
+          roleW.textContent = config.playerColor === 'W' ? 'あなた / 先攻' : 'CPU / 先攻';
+          roleB.textContent = config.playerColor === 'B' ? 'あなた / 後攻' : 'CPU / 後攻';
+        } else {
+          roleW.textContent = 'プレイヤー1 / 先攻';
+          roleB.textContent = 'プレイヤー2 / 後攻';
+        }
+
+        // 数値
+        document.getElementById('hand-white').textContent = s.inHand.W;
+        document.getElementById('board-white').textContent = s.onBoard.W;
+        document.getElementById('cap-white').textContent = s.captured.W;
+        document.getElementById('hand-black').textContent = s.inHand.B;
+        document.getElementById('board-black').textContent = s.onBoard.B;
+        document.getElementById('cap-black').textContent = s.captured.B;
+
+        // 残り手持ち駒のミニストーン
+        const renderStones = (id, count, cls) => {
+          const wrap = document.getElementById(id);
+          wrap.innerHTML = '';
+          for (let i = 0; i < count; i++) {
+            const d = document.createElement('span');
+            d.className = cls;
+            wrap.appendChild(d);
+          }
+        };
+        renderStones('stones-white', s.inHand.W, 'mini-stone-white');
+        renderStones('stones-black', s.inHand.B, 'mini-stone-black');
+
+        // 手番カード発光
+        const cardW = document.getElementById('card-white');
+        const cardB = document.getElementById('card-black');
+        const pillW = document.getElementById('turn-pill-white');
+        const pillB = document.getElementById('turn-pill-black');
+        cardW.classList.remove('player-card-active', 'player-card-remove');
+        cardB.classList.remove('player-card-active', 'player-card-remove');
+        pillW.classList.add('hidden');
+        pillB.classList.add('hidden');
+
+        if (s.phase !== 'gameover') {
+          const cls = s.phase === 'removing' ? 'player-card-remove' : 'player-card-active';
+          if (s.turn === 'W') {
+            cardW.classList.add(cls);
+            pillW.classList.remove('hidden');
+          } else {
+            cardB.classList.add(cls);
+            pillB.classList.remove('hidden');
+          }
+        }
+
+        // 待ったボタン
+        document.getElementById('btn-undo').disabled = history.length === 0 || isCpuTurn();
+      }
+
+      function renderAll() {
+        renderDynamicBoard();
+        renderUI();
+      }
+
+      function showResultModal() {
+        if (state.phase !== 'gameover') return;
+        const wText = state.winner === 'W' ? '白（象牙）' : '黒（黒曜石）';
+        document.getElementById('result-title').textContent = `${wText}の勝利！`;
+        document.getElementById('result-reason').textContent = state.winReason;
+        document.getElementById('result-modal').classList.remove('hidden');
+      }
+
+      function startNewGame() {
+        clearTimeout(cpuTimer);
+        state = createInitialState();
+        history = [];
+        document.getElementById('result-modal').classList.add('hidden');
+        renderAll();
+        scheduleCpuIfNeeded();
+      }
+
+      /* =====================================================================
+       * 9. イベントバインド
+       * ===================================================================== */
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        Sound.muted = !Sound.muted;
+        document.getElementById('sound-icon').textContent = Sound.muted ? '🔇' : '🔊';
+        document.getElementById('sound-label').textContent = Sound.muted ? '消音' : '音ON';
+      });
+
+      document.getElementById('btn-rules').addEventListener('click', () => {
+        document.getElementById('rules-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-rules').addEventListener('click', () => {
+        document.getElementById('rules-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-rules-ok').addEventListener('click', () => {
+        document.getElementById('rules-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+        const panel = document.getElementById('settings-panel');
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      document.querySelectorAll('[data-setting]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.setting;
+          const val = btn.dataset.val;
+          if (key === 'flying') {
+            config.flying = (val === 'true');
+          } else {
+            config[key] = val;
+          }
+          document.querySelectorAll(`[data-setting="${key}"]`).forEach(b => b.classList.remove('seg-active'));
+          btn.classList.add('seg-active');
+
+          const isCpu = config.mode === 'cpu';
+          document.getElementById('setting-side-wrap').classList.toggle('opacity-40', !isCpu);
+          document.getElementById('setting-diff-wrap').classList.toggle('opacity-40', !isCpu);
+        });
+      });
+
+      document.getElementById('btn-apply-settings').addEventListener('click', () => {
+        document.getElementById('settings-panel').classList.add('hidden');
+        startNewGame();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', startNewGame);
+      document.getElementById('btn-play-again').addEventListener('click', startNewGame);
+      document.getElementById('btn-result-close').addEventListener('click', () => {
+        document.getElementById('result-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-undo').addEventListener('click', () => {
+        if (history.length === 0 || isCpuTurn()) return;
+        // CPU戦の場合は自分の直前の手番まで戻す
+        if (config.mode === 'cpu') {
+          let prev = history.pop();
+          while (prev && prev.turn !== config.playerColor && history.length > 0) {
+            prev = history.pop();
+          }
+          if (prev) state = prev;
+        } else {
+          state = history.pop();
+        }
+        state.selectedNode = null;
+        renderAll();
+      });
+
+      // 初期化
+      function syncSoundButtons() {
+        document.getElementById('sound-icon').textContent = Sound.muted ? '🔇' : '🔊';
+        document.getElementById('sound-label').textContent = Sound.muted ? '消音' : '音ON';
+        document.querySelectorAll('[data-home-sound]').forEach(b => {
+          const isOn = b.dataset.homeSound === 'on';
+          b.classList.toggle('seg-active', isOn ? !Sound.muted : Sound.muted);
+        });
+      }
+
+      function syncAllSettingButtons() {
+        const isCpu = config.mode === 'cpu';
+        ['mode', 'difficulty', 'playerColor', 'flying'].forEach(key => {
+          const curVal = String(config[key]);
+          document.querySelectorAll(`[data-setting="${key}"], [data-home-setting="${key}"]`).forEach(b => {
+            b.classList.toggle('seg-active', b.dataset.val === curVal);
+          });
+        });
+        document.getElementById('setting-side-wrap').classList.toggle('opacity-40', !isCpu);
+        document.getElementById('setting-diff-wrap').classList.toggle('opacity-40', !isCpu);
+        document.getElementById('home-side-wrap').classList.toggle('opacity-40', !isCpu);
+        document.getElementById('home-diff-wrap').classList.toggle('opacity-40', !isCpu);
+        document.querySelectorAll('#home-diff-wrap button, #home-side-wrap button').forEach(b => {
+          b.disabled = !isCpu;
+        });
+      }
+
+      function returnToHome() {
+        clearTimeout(cpuTimer);
+        document.getElementById('result-modal').classList.add('hidden');
+        document.getElementById('settings-panel').classList.add('hidden');
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('home-screen').classList.remove('hidden');
+        syncAllSettingButtons();
+        syncSoundButtons();
+      }
+      window.returnToHome = returnToHome;
+
+      document.getElementById('btn-home').addEventListener('click', returnToHome);
+      document.getElementById('btn-result-home').addEventListener('click', returnToHome);
+
+      document.getElementById('btn-sound').addEventListener('click', syncSoundButtons);
+
+      document.querySelectorAll('[data-home-setting]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.homeSetting;
+          const val = btn.dataset.val;
+          if (key === 'flying') {
+            config.flying = (val === 'true');
+          } else {
+            config[key] = val;
+          }
+          syncAllSettingButtons();
+        });
+      });
+
+      document.querySelectorAll('[data-home-sound]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          Sound.muted = (btn.dataset.homeSound === 'off');
+          syncSoundButtons();
+        });
+      });
+
+      document.getElementById('btn-home-rules').addEventListener('click', () => {
+        document.getElementById('rules-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-home-start').addEventListener('click', () => {
+        syncAllSettingButtons();
+        document.getElementById('home-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('hidden');
+        startNewGame();
+      });
+
+      renderStaticBoard();
+      startNewGame();
+      clearTimeout(cpuTimer);
+      syncAllSettingButtons();
+      syncSoundButtons();
+    })();
+  </script>
+</body>
+</html>
